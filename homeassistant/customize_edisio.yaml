@@ -1,0 +1,20 @@
+# =============================================================================
+#  (Optionnel) Personnalisation des volets Edisio pour Alexa
+# =============================================================================
+#  Alternative à « entity_config » : si tu préfères régler le device_class
+#  globalement (utile aussi ailleurs dans HA), tu peux forcer le type des
+#  volets. Cela donne à Alexa la sémantique « store / volet ».
+#
+#  À inclure via, dans configuration.yaml :
+#     homeassistant:
+#       customize: !include customize_edisio.yaml
+#
+#  Trouve les entity_id exacts dans : Outils de développement > États.
+# =============================================================================
+
+cover.volet_salon:
+  device_class: shade
+cover.volet_cuisine:
+  device_class: shade
+# cover.volet_chambre:
+#   device_class: shade

@@ -1,0 +1,66 @@
+# =============================================================================
+#  Bloc à ajouter dans le configuration.yaml de Home Assistant
+# =============================================================================
+#  Active la Smart Home Skill Alexa auto-hébergée (intégrée à HA core).
+#  Aucune installation HACS n'est nécessaire côté Home Assistant : ce support
+#  est déjà dans Home Assistant. Il suffit de cette configuration + un
+#  redémarrage.
+#
+#  Après modification : Outils de développement > YAML > « Vérifier la
+#  configuration », puis redémarrer Home Assistant.
+# =============================================================================
+
+alexa:
+  smart_home:
+    # Langue de l'assistant (France).
+    locale: fr-FR
+
+    # ------------------------------------------------------------------
+    #  Quelles entités sont exposées à Alexa.
+    #  Par défaut, on n'expose QUE les domaines utiles. Adapte la liste.
+    #  Astuce : commence large pour tester, puis restreins.
+    # ------------------------------------------------------------------
+    filter:
+      include_domains:
+        - light # lumières Edisio (on/off + variation)
+        - switch # interrupteurs / modules Edisio
+        - cover # volets roulants Edisio (ouvrir / fermer / stop)
+        - scene # scènes Home Assistant (optionnel)
+        - script # scripts exposés comme « routines » (optionnel)
+
+      # Pour exclure une entité précise malgré son domaine :
+      # exclude_entities:
+      #   - light.led_invisible
+      #   - switch.relais_technique
+
+    # ------------------------------------------------------------------
+    #  Réglages par entité (facultatif mais recommandé pour les volets).
+    #  display_categories améliore la reconnaissance vocale et l'icône
+    #  dans l'app Alexa.
+    #    - Volets roulants intérieurs : INTERIOR_BLIND
+    #    - Volets / stores extérieurs : EXTERIOR_BLIND
+    #  -> permet « Alexa, ouvre/ferme le volet salon ».
+    #  Remplace les entity_id par les tiens (Outils dev > États).
+    # ------------------------------------------------------------------
+    entity_config:
+      cover.volet_salon:
+        name: Volet salon
+        display_categories: INTERIOR_BLIND
+      cover.volet_cuisine:
+        name: Volet cuisine
+        display_categories: INTERIOR_BLIND
+      # light.plafond_salon:
+      #   name: Plafond salon
+      #   display_categories: LIGHT
+
+    # ------------------------------------------------------------------
+    #  (AVANCÉ — laisser commenté pour la v1)
+    #  Remontée d'état proactive vers Alexa (« proactively_report »).
+    #  Nécessite un profil « Login with Amazon » + client_id/secret.
+    #  À activer plus tard si tu veux qu'Alexa connaisse l'état réel
+    #  des appareils sans interroger. Voir la section « Aller plus loin »
+    #  du README.
+    # ------------------------------------------------------------------
+    # endpoint: https://api.eu.amazonalexa.com/v3/events
+    # client_id: !secret alexa_skill_client_id
+    # client_secret: !secret alexa_skill_client_secret
